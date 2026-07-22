@@ -1,0 +1,63 @@
+{
+  "_comment": "Static, deterministic, 100% fictional Kubernetes cost data. Field names mirror the OpenCost /allocation response (cpuCost, ramCost, ...) so the synthetic and opencost data sources normalize through the same code path. No real, employer, or production data appears here. Values are weekly USD costs.",
+  "window": "7d",
+  "currency": "USD",
+  "namespaces": {
+    "kube-system": {
+      "cpuCost": 12.40,
+      "ramCost": 8.15,
+      "pvCost": 1.20,
+      "gpuCost": 0.0,
+      "networkCost": 0.85,
+      "loadBalancerCost": 0.0
+    },
+    "monitoring": {
+      "cpuCost": 9.80,
+      "ramCost": 14.30,
+      "pvCost": 6.50,
+      "gpuCost": 0.0,
+      "networkCost": 1.10,
+      "loadBalancerCost": 2.00
+    },
+    "payments-api": {
+      "cpuCost": 42.60,
+      "ramCost": 31.20,
+      "pvCost": 8.90,
+      "gpuCost": 0.0,
+      "networkCost": 5.40,
+      "loadBalancerCost": 12.00
+    },
+    "fraud-detection": {
+      "cpuCost": 88.30,
+      "ramCost": 54.70,
+      "pvCost": 15.20,
+      "gpuCost": 210.00,
+      "networkCost": 7.80,
+      "loadBalancerCost": 4.00
+    },
+    "ledger": {
+      "cpuCost": 27.10,
+      "ramCost": 19.60,
+      "pvCost": 22.40,
+      "gpuCost": 0.0,
+      "networkCost": 2.30,
+      "loadBalancerCost": 4.00
+    },
+    "customer-portal": {
+      "cpuCost": 18.90,
+      "ramCost": 12.40,
+      "pvCost": 3.10,
+      "gpuCost": 0.0,
+      "networkCost": 6.70,
+      "loadBalancerCost": 8.00
+    },
+    "data-platform": {
+      "cpuCost": 64.20,
+      "ramCost": 78.90,
+      "pvCost": 120.50,
+      "gpuCost": 0.0,
+      "networkCost": 14.20,
+      "loadBalancerCost": 6.00
+    }
+  }
+}
