@@ -8,6 +8,9 @@ infrastructure, not in a prompt.
 It is a small, runnable, teaching artifact. It runs fully offline in synthetic
 mode (no cluster), and against real OpenCost when you have one.
 
+> Companion carousel (what MCP is, visually):
+> [`carousel/aaif-project-focus-mcp.pdf`](carousel/aaif-project-focus-mcp.pdf).
+
 ---
 
 ## Boundaries belong in the infrastructure
