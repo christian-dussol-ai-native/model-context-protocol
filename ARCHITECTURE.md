@@ -77,7 +77,9 @@ Notice too that the two boundaries carry two different protocols, each fit for
 its side: **MCP** on the host edge, **HTTP REST** on the OpenCost edge. MCP earns
 its place where an agent meets a capability and needs described, governable
 tools. Between this server and its data backend there is no agent, so REST is the
-right tool; adding MCP there would be a protocol hop nothing consumes. Right
+right tool; adding MCP there would be a protocol hop nothing consumes. OpenCost
+even ships its own MCP server (since v1.118); this repo still calls its REST
+allocation API on purpose, precisely because no agent sits on that hop. Right
 protocol, right boundary.
 
 ---

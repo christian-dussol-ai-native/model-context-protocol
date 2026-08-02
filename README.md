@@ -344,6 +344,12 @@ and normalizes the response into the exact same objects synthetic mode produces,
 so nothing upstream changes. All configuration is in
 [`.env.example`](.env.example).
 
+> OpenCost ships its own MCP server (since v1.118), but this repo talks to its
+> REST allocation API instead: there is no agent on the hop between this server
+> and its data source, so MCP would add nothing there. See
+> [`ARCHITECTURE.md`](ARCHITECTURE.md) on the right protocol at the right
+> boundary.
+
 ---
 
 ## Testing
@@ -551,14 +557,15 @@ requests, not a simulated cost). Its one limitation is deliberate and important
 
 ## Protocol version
 
-This server targets MCP **2025-11-25** (the current stable specification), via
-FastMCP. You can confirm the negotiated version in the `initialize` response.
+This server targets MCP **2025-11-25**, the revision FastMCP 3.x implements. You
+can confirm the negotiated version in the `initialize` response.
 
-The **2026-07-28** revision moves the protocol to a **stateless core**: the
-`initialize` handshake and protocol-level sessions are removed, and routing
-metadata moves into HTTP headers. That revision ships **July 28, 2026**. This
-server does **not** claim compliance with it: the spec is a release candidate,
-not final.
+The **2026-07-28** revision, published on July 28, 2026, moves the protocol to a
+**stateless core**: the `initialize` handshake and protocol-level sessions are
+removed, and routing metadata moves into HTTP headers. This server does **not**
+implement that revision yet; it speaks the 2025-11-25 protocol that FastMCP 3.x
+negotiates. Targeting the revision the library actually implements, and saying so,
+is the honest claim.
 
 **The architecture here is already stateless-friendly by design, not by
 accident:** the three tools are read-only and carry no cross-call state, and
@@ -589,6 +596,13 @@ server governs what needs *domain* knowledge (is this operation read-only? is
 this namespace in scope?). The budget needs *cross-instance* reach it does not
 have, so it belongs one layer up. The build showed us the boundary; we did not
 have to assume it.
+
+The 2026-07-28 stateless revision makes this boundary impossible to ignore.
+Before it, a remote server could lean on sticky sessions, so a client kept
+returning to the same instance and the per-process counter held together by
+accident. With any request now free to reach any instance, the process-local
+counter stops being a footnote and becomes a visible gap. The revision did not
+create the limitation and does not fix it; it removed what used to mask it.
 
 > Direction of travel: the `2026-07-28` revision deprecates MCP's own logging in
 > favor of OpenTelemetry, and standardizes W3C Trace Context. The JSON-lines
