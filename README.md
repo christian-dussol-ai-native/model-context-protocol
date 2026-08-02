@@ -393,6 +393,8 @@ terminal.
 
 Then click **Connect**, open the **Tools** tab, and click **List Tools**.
 
+![MCP Inspector connected to the server over stdio, listing the three read-only tools](docs/images/mcp-inspector-tools.png)
+
 **Run the three tools:**
 
 1. **`list_namespaces`** takes no arguments. Run it first: it returns the
@@ -404,6 +406,8 @@ Then click **Connect**, open the **Tools** tab, and click **List Tools**.
    exist in the active data source returns `namespace not found`, by design.
 3. **`get_cluster_cost`** takes no arguments and returns the total plus the
    per-resource breakdown.
+
+![get_cluster_cost result in MCP Inspector: Tool Result Success, structured output validated against the schema](docs/images/mcp-inspector-cluster-cost.png)
 
 **See the governance in the UI:**
 
