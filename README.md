@@ -640,7 +640,7 @@ is decoupled behind a swappable `Policy` interface:
   `CostService` and the same tools unchanged**.
 
 The `Policy` interface is deliberately swappable: today it is Python; tomorrow a
-Kyverno / OPA / Cedar engine could replace the implementation without touching
+Kyverno / OPA engine could replace the implementation without touching
 `CostService` or the façade.
 
 ---

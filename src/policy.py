@@ -19,7 +19,7 @@ Read this module as two things that happen to share a file:
      privilege and namespace scoping need *domain vocabulary*: what a namespace
      is, what is in scope. A generic layer above the server does not have that
      vocabulary, so these rules belong in the server. This is the part a future
-     engine (Kyverno / OPA / Cedar) would replace, via the ``Policy`` interface.
+     engine (Kyverno / OPA) would replace, via the ``Policy`` interface.
 
   2. THE BUDGET GUARD (``BudgetGuard``), deliberately in the WRONG place. A
      budget is cross-instance by nature; an in-memory counter is per-process.
@@ -93,7 +93,7 @@ class Policy(ABC):
     """Interface for DOMAIN authorization decisions.
 
     WHY AN INTERFACE: today the rules are written in Python. Tomorrow the same
-    decision might be delegated to Kyverno, OPA, or Cedar. Encapsulating the
+    decision might be delegated to Kyverno or OPA. Encapsulating the
     decision behind this one method means such an engine can replace the
     implementation without ``CostService`` or the MCP façade changing at all.
     The interface is the promise that policy is *swappable*.
@@ -184,7 +184,7 @@ class BudgetGuard:
 
     It is NOT a ``Policy``: it is intentionally left outside the swappable
     domain-policy interface, because it is not a domain decision. Keeping it out
-    of the interface is itself a statement, a future Kyverno/OPA/Cedar engine
+    of the interface is itself a statement, a future Kyverno/OPA engine
     would replace ``DomainPolicy``; it would not, and should not, inherit this.
     """
 
