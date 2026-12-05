@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "A governed MCP server exposing Kubernetes cost data (OpenCost) to an agent, least privilege, audit, and budget as explicit infrastructure."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "CC-BY-SA-4.0"
+license = "Apache-2.0"
 dependencies = [
     # Standalone FastMCP (PrefectHQ), NOT the class bundled in the official
     # `mcp` SDK. Import is `from fastmcp import FastMCP`. See the README's

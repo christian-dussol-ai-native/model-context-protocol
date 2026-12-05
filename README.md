@@ -648,9 +648,9 @@ Kyverno / OPA engine could replace the implementation without touching
 
 ---
 
-## License
+## Licenses
+Code (manifests, scripts, configuration) is licensed under the [Apache License 2.0](./LICENSE). Documentation and the carousel are licensed under [CC BY-SA 4.0](./LICENSE-content).
 
-[Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](LICENSE),
 © 2026 Christian Dussol.
 
 *All cost data in this repo is fictional and synthetic. No real or production
